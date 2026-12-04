@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/akaka63/subtitle-timing/actions/workflows/ci.yml/badge.svg)](https://github.com/akaka63/subtitle-timing/actions/workflows/ci.yml)
 
+**デモ：** https://akaka63.github.io/subtitle-timing/
+
 動画の再生位置に合わせて、字幕の表示タイミングを調整するためのツールです。動画はアップロードせず、ブラウザ内だけで再生します。
 インストール・ログイン不要で、PC・スマートフォンのブラウザで動きます。
 
