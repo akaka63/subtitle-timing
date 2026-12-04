@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字幕タイミング練習</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/base.css">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="app-header"><h1>字幕タイミング練習ツール</h1></header>
+<main>
+  <div class="grid-2">
+    <section class="card">
+      <div class="row between" style="margin-bottom:10px">
+        <h2 style="margin:0">プレビュー</h2>
+        <label class="btn" style="margin:0;color:var(--text);font-size:14px">動画を選択<input type="file" id="file" accept="video/*" hidden></label>
+      </div>
+      <div class="player">
+        <video id="video" playsinline hidden></video>
+        <div class="empty" id="empty">端末の動画ファイルを選択してください<br>（動画はアップロードされず、ブラウザ内だけで再生します）</div>
+        <div class="overlay" id="overlay"></div>
+      </div>
+      <input type="range" id="seek" min="0" max="0" step="0.01" value="0" disabled aria-label="再生位置">
+      <div class="row between">
+        <div class="row">
+          <button id="back5" disabled>−5秒</button>
+          <button id="play" class="primary" disabled>再生</button>
+          <button id="fwd5" disabled>＋5秒</button>
+          <select id="rate" style="width:auto" aria-label="再生速度">
+            <option value="0.5">0.5倍</option><option value="0.75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option>
+          </select>
+        </div>
+        <span class="time"><span id="cur">0:00.00</span> / <span id="dur">0:00.00</span></span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="setStart">選択中の開始 ← 現在位置 <kbd>I</kbd></button>
+        <button id="setEnd">選択中の終了 ← 現在位置 <kbd>O</kbd></button>
+        <button id="addAtCur">現在位置に字幕を追加</button>
+      </div>
+      <p class="muted small" style="margin-top:8px"><kbd>Space</kbd> 再生/一時停止　<kbd>←</kbd><kbd>→</kbd> 1秒移動　<kbd>I</kbd> 開始を設定　<kbd>O</kbd> 終了を設定して次の字幕へ</p>
+    </section>
+
+    <section class="card">
+      <h2>字幕テキストの一括入力</h2>
+      <p class="muted small">1行が1つの字幕になります。時刻は後から再生しながら <kbd>I</kbd> / <kbd>O</kbd> で付けられます。</p>
+      <textarea id="bulk" rows="6" placeholder="こんにちは。&#10;今日は字幕の練習をします。&#10;よろしくお願いします。"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button id="importBulk" class="primary">字幕一覧に追加</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="row between" style="margin-bottom:8px">
+      <h2 style="margin:0">字幕と表示区間 <span class="badge" id="cueCount"></span></h2>
+      <div class="row">
+        <button id="addEmpty" class="small">＋ 空の字幕</button>
+        <button id="exportSrt" class="small">SRTとして保存</button>
+      </div>
+    </div>
+    <div id="issues"></div>
+    <div class="table-wrap">
+      <table class="cue-table">
+        <thead><tr><th>#</th><th>開始</th><th>終了</th><th>長さ</th><th>字幕</th><th></th></tr></thead>
+        <tbody id="cues"></tbody>
+      </table>
+    </div>
+    <p class="muted small" style="margin-top:8px">時刻は「分:秒.小数」（例 1:05.30）または秒数で入力できます。行をクリックすると選択されます。</p>
+  </section>
+</main>
+<p class="memory-note">動画と字幕はこのタブのメモリにだけ保持され、再読み込みすると消えます。</p>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
